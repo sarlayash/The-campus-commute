@@ -76,3 +76,19 @@ select, input { max-width: 100%; }
 body[data-device="mobile"] #terminal { max-height: 210px; }
 body[data-device="mobile"] #cityMap { aspect-ratio: 1 / 1.08; }
 body[data-device="laptop"] .grid { grid-template-columns: minmax(0, 1.9fr) minmax(330px, .8fr); }
+
+
+/* High-contrast visual system */
+body { color: #102b2b; background: #f7faf7; }
+header { background: #0b292b; color: #fff; }
+header span { color: #d9eee5; }
+section, aside, details, dialog { background: #fff; border-color: #5f7f73; }
+.bar { background: #123c3d; color: #fff; }
+.stats { background: #dbe9e1; color: #102b2b; }
+.stats strong { color: #0b3f3d; }
+button, input, select { color: #102b2b; background: #fff; border-color: #53756b; }
+button:hover { background: #e4f0d1; }
+.primary { background: #b9d95b; color: #132d27; border-color: #4c6b1f; }
+a { color: #075e63; text-decoration-thickness: 2px; }
+.station, .cityInfo dt, .foot, .intro-caption { color: #36584f; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9b4d00; outline-offset: 3px; }
