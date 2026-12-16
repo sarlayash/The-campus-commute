@@ -6,7 +6,23 @@
   --surface: #ffffff;
   --surface-soft: #f1f5ef;
   --accent: #d7ed86;
+  --ink-strong: #102b2b;
+  --muted-strong: #36584f;
+  --focus: #9b4d00;
 }
+
+body { color: var(--ink-strong); background: #f7faf7; }
+header { background: #0b292b; color: #ffffff; }
+header span, .station, .cityInfo dt, .foot, .intro-caption { color: var(--muted-strong); }
+section, aside, details, dialog { background: #ffffff; border-color: #7d978d; }
+.bar { background: #123c3d; color: #ffffff; }
+.stats { background: #dbe9e1; color: var(--ink-strong); }
+.stats strong { color: #0b3f3d; }
+button, input, select { color: var(--ink-strong); background: #ffffff; border-color: #53756b; }
+button:hover { background: #e4f0d1; }
+.primary { background: #b9d95b; color: #132d27; border-color: #4c6b1f; }
+a { color: #075e63; text-decoration-thickness: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 html { overflow-x: hidden; }
 body { min-width: 0; overflow-x: hidden; }
@@ -77,47 +93,21 @@ body[data-device="mobile"] #terminal { max-height: 210px; }
 body[data-device="mobile"] #cityMap { aspect-ratio: 1 / 1.08; }
 body[data-device="laptop"] .grid { grid-template-columns: minmax(0, 1.9fr) minmax(330px, .8fr); }
 
+#contextQuiz { max-height: 92vh; overflow: auto; }
+#contextQuiz .context-body { padding: 22px 24px; }
+#contextQuiz fieldset { border: 1px solid #5f7f73; border-radius: 12px; margin: 14px 0; padding: 12px; }
+#contextQuiz label { font-weight: 500; }
+#contextQuiz input { width: auto; min-height: auto; }
+#introPreview { margin: 10px 0 16px; }
+#introPreview .preview-head { display:flex; justify-content:space-between; gap:12px; color:#0b292b; font:700 13px Consolas,monospace; }
+#previewCanvas { width:100%; height:auto; border-radius:14px; background:#d8e8dd; }
+.preview-track { height:7px; margin-top:8px; background:#dce8d9; border-radius:8px; overflow:hidden; }
+.preview-track i { display:block; height:100%; width:0; background:#b9d95b; transition:width .2s linear; }
+@media (max-width: 560px) { #contextQuiz .context-body { padding: 16px; } }
 
-/* High-contrast visual system */
-body { color: #102b2b; background: #f7faf7; }
-header { background: #0b292b; color: #fff; }
-header span { color: #d9eee5; }
-section, aside, details, dialog { background: #fff; border-color: #5f7f73; }
-.bar { background: #123c3d; color: #fff; }
-.stats { background: #dbe9e1; color: #102b2b; }
-.stats strong { color: #0b3f3d; }
-button, input, select { color: #102b2b; background: #fff; border-color: #53756b; }
-button:hover { background: #e4f0d1; }
-.primary { background: #b9d95b; color: #132d27; border-color: #4c6b1f; }
-a { color: #075e63; text-decoration-thickness: 2px; }
-.station, .cityInfo dt, .foot, .intro-caption { color: #36584f; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9b4d00; outline-offset: 3px; }
-
-
-/* Poster-led welcome experience */
 .welcome-poster { max-height: 46vh; object-fit: cover; object-position: top; border-radius: 18px 18px 0 0; }
 .welcome-choice { padding: 18px 24px 24px; }
 .welcome-qr { display: flex; align-items: center; gap: 12px; margin: 12px 0; color: #36584f; font-weight: 700; }
 .welcome-qr img { width: 84px; height: 84px; border: 4px solid #0b292b; border-radius: 10px; }
 @media (max-width: 560px) { .welcome-poster { max-height: 34vh; } .welcome-choice { padding: 14px; } .welcome-qr img { width: 70px; height: 70px; } }
 
-
-/* Welcome modal fit fix */
-#welcome { max-height: 92vh; overflow-y: auto; }
-#welcome > .welcome-poster { width: 100%; max-height: 40vh; object-fit: contain; object-position: top center; background: #082b31; }
-#welcome .welcome-choice { padding: 16px 24px 22px; }
-#welcome .welcome-choice h2 { margin-bottom: 8px; }
-#welcome .welcome-qr { margin: 10px 0; }
-@media (max-width: 560px) {
-  #welcome { max-height: 94vh; }
-  #welcome > .welcome-poster { max-height: 31vh; }
-  #welcome .welcome-choice { padding: 14px; }
-}
-
-
-#contextQuiz { max-height: 92vh; overflow: auto; }
-#contextQuiz .context-body { padding: 22px 24px; }
-#contextQuiz fieldset { border: 1px solid #5f7f73; border-radius: 12px; margin: 14px 0; padding: 12px; }
-#contextQuiz label { font-weight: 500; }
-#contextQuiz input { width: auto; min-height: auto; }
-@media (max-width: 560px) { #contextQuiz .context-body { padding: 16px; } }
