@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+<title id="t">Campus Loop dispatch logo</title><desc id="d">A campus bus traveling along a route loop with a dispatch node.</desc>
+<rect width="128" height="128" rx="30" fill="#0b292b"/>
+<path d="M20 86c18-28 35-40 57-40 12 0 21 4 31 12" fill="none" stroke="#d9f38b" stroke-width="7" stroke-linecap="round"/>
+<circle cx="22" cy="86" r="9" fill="#d9f38b"/><circle cx="108" cy="58" r="9" fill="#7fd4bd"/>
+<rect x="29" y="38" width="61" height="35" rx="10" fill="#e4aa3f" stroke="#102b2b" stroke-width="4"/>
+<rect x="37" y="45" width="21" height="11" rx="3" fill="#174b53"/><rect x="62" y="45" width="20" height="11" rx="3" fill="#174b53"/>
+<circle cx="43" cy="77" r="7" fill="#102b2b"/><circle cx="77" cy="77" r="7" fill="#102b2b"/>
+<path d="M58 64h12" stroke="#102b2b" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
