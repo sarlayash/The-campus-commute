@@ -98,6 +98,12 @@ body[data-device="laptop"] .grid { grid-template-columns: minmax(0, 1.9fr) minma
 #contextQuiz fieldset { border: 1px solid #5f7f73; border-radius: 12px; margin: 14px 0; padding: 12px; }
 #contextQuiz label { font-weight: 500; }
 #contextQuiz input { width: auto; min-height: auto; }
+.code-lab { margin: 18px 0; border: 1px solid #5f7f73; border-radius: 14px; overflow: hidden; background: #fff; }
+.lab-body { padding: 18px; } .lab-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:18px; }
+.lab-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; } .lab-tab.active { background:#b9d95b; }
+.lab-panel { padding:12px; background:#eef5ee; border-radius:12px; overflow:auto; } .lab-panel svg { width:100%; min-width:520px; } .lab-panel svg text { fill:#102b2b; font:600 14px Segoe UI; text-anchor:middle; } .lab-panel svg rect,.lab-panel svg polygon { fill:#d9f38b; stroke:#0b292b; stroke-width:2; } .lab-panel svg path { fill:none; stroke:#0b292b; stroke-width:2; }
+.lab-panel pre { white-space:pre-wrap; font:14px Consolas,monospace; color:#102b2b; } .ide { padding:16px; border:1px solid #5f7f73; border-radius:12px; } #labEditor { min-height:260px; width:100%; margin:10px 0; padding:12px; font:13px Consolas,monospace; background:#102b2b; color:#e7f6d2; border-radius:10px; } .lab-output { min-height:72px; margin-top:10px; padding:12px; white-space:pre-wrap; background:#e6f0e8; color:#102b2b; border-radius:10px; }
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}} 
 #introPreview { margin: 10px 0 16px; }
 #introPreview .preview-head { display:flex; justify-content:space-between; gap:12px; color:#0b292b; font:700 13px Consolas,monospace; }
 #previewCanvas { width:100%; height:auto; border-radius:14px; background:#d8e8dd; }
