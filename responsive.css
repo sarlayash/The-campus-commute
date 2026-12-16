@@ -113,3 +113,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   #welcome > .welcome-poster { max-height: 31vh; }
   #welcome .welcome-choice { padding: 14px; }
 }
+
+
+#contextQuiz { max-height: 92vh; overflow: auto; }
+#contextQuiz .context-body { padding: 22px 24px; }
+#contextQuiz fieldset { border: 1px solid #5f7f73; border-radius: 12px; margin: 14px 0; padding: 12px; }
+#contextQuiz label { font-weight: 500; }
+#contextQuiz input { width: auto; min-height: auto; }
+@media (max-width: 560px) { #contextQuiz .context-body { padding: 16px; } }
