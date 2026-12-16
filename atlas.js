@@ -1,0 +1,1 @@
+const atlas={"z":13,"x0":5755,"y0":3473,"columns":6,"rows":[[3473,"map-row-3473.webp"],[3474,"map-row-3474.webp"],[3475,"map-row-3475.webp"],[3476,"map-row-3476.webp"],[3477,"map-row-3477.webp"],[3478,"map-row-3478.webp"],[3479,"map-row-3479.webp"]]};
