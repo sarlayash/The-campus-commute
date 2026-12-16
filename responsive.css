@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --ink: #173a37;
+  --muted: #5f746c;
+  --line: #d5dfd6;
+  --surface: #ffffff;
+  --surface-soft: #f1f5ef;
+  --accent: #d7ed86;
+}
+
+html { overflow-x: hidden; }
+body { min-width: 0; overflow-x: hidden; }
+main { width: min(1480px, 100%); }
+header { min-height: 58px; flex-wrap: wrap; }
+header > span { white-space: nowrap; }
+.grid { align-items: start; }
+.grid > section, .grid > aside, #cityFleet, .log, main > section, main > details { min-width: 0; }
+canvas { display: block; max-width: 100%; height: auto; }
+#map, #street, #terminal, #cityMap { width: 100%; }
+#cityMap { height: auto; aspect-ratio: 850 / 395; }
+#inspectScene { width: min(480px, 100%); height: auto; margin-top: 12px; border-radius: 10px; }
+.cityInfo { overflow-wrap: anywhere; }
+button, input, select { min-height: 44px; }
+button { touch-action: manipulation; }
+select, input { max-width: 100%; }
+.tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tools time { flex: 1 0 100%; }
+.tools p { flex: 1 0 100%; }
+.tools details { flex: 1 0 100%; }
+.tools details img { max-width: 160px; height: auto; }
+.foot { overflow-wrap: anywhere; }
+
+@media (min-width: 1100px) {
+  main { padding-left: 32px; padding-right: 32px; }
+  .grid { grid-template-columns: minmax(0, 1.85fr) minmax(320px, .85fr); }
+  #cityFleet { grid-column: 1 / -1; }
+  #cityMap { max-height: 500px; }
+}
+
+@media (max-width: 900px) {
+  main { padding: 20px 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .grid aside { order: -1; }
+  .grid > section { order: 0; }
+  #cityFleet { order: 1; }
+  h1 { font-size: clamp(36px, 9vw, 60px); }
+  .bar { flex-wrap: wrap; }
+  .stats { flex-wrap: wrap; justify-content: flex-start; }
+  .stats > span { flex: 1 1 30%; min-width: 110px; }
+}
+
+@media (max-width: 560px) {
+  header { padding: 11px 14px; gap: 8px; }
+  header > span { display: block; flex: 1 0 100%; font-size: 11px; }
+  main { padding: 14px 10px; }
+  main > p { font-size: 15px; }
+  .grid { gap: 10px; margin-top: 14px; }
+  .bar { padding: 10px 12px; }
+  .stats { padding: 8px 10px; gap: 8px; }
+  .stats > span { min-width: 96px; font-size: 13px; }
+  .stats strong { font-size: 17px; }
+  .cityInfo { padding: 12px; }
+  .cityInfo dl { grid-template-columns: 1fr; }
+  #cityMap { aspect-ratio: 1 / 1.15; }
+  #map { aspect-ratio: 850 / 430; }
+  #street { aspect-ratio: 850 / 115; }
+  #terminal { aspect-ratio: 850 / 232; }
+  .foot { padding: 9px 12px; align-items: flex-start; }
+  .pair { flex-wrap: wrap; }
+  .pair > * { flex: 1 1 140px; }
+  #intro { max-height: 94vh; overflow: auto; }
+  #intro .intro-screen { min-height: 160px; }
+  #intro .intro-actions button { min-width: 0; }
+}
+
+body[data-device="mobile"] #terminal { max-height: 210px; }
+body[data-device="mobile"] #cityMap { aspect-ratio: 1 / 1.08; }
+body[data-device="laptop"] .grid { grid-template-columns: minmax(0, 1.9fr) minmax(330px, .8fr); }
