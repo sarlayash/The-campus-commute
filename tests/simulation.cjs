@@ -24,3 +24,19 @@ for(let l=0;l<5;l++){
  assert.equal(seenAtBay.size,sizes[l]);assert.equal(departed.size,sizes[l]-1);
 }
 console.log('All five fleet sizes, bay assignments and departures passed')
+const citySource=fs.readFileSync(require('path').join(__dirname,'../city-fleet.js'),'utf8');
+Object.assign(sandbox,{lines:routes,campus:'JIET Universe, Mogra',campusPin:routes[0].directions[0].at(-1).path.at(-1)});
+vm.runInContext(citySource,sandbox);
+let transfers=0;
+for(let rank=0;rank<29;rank++){
+ const plan=sandbox.peerSchedule(rank,rank+1);
+ for(const e of plan.events){
+  const state=sandbox.peerSnapshot(plan,(e.start+e.end)/2);
+  assert.ok(state.position.every(Number.isFinite));
+  assert.ok(state.load>=0&&state.load<=16);
+  if(e.path||e.action==='Entering stand')assert.equal(state.eta,e.end);
+  if(e.change){assert.equal(state.change,e.change);assert.ok(state.activeExchange);transfers++}
+ }
+ assert.equal(plan.events.at(-1).before+plan.events.at(-1).change,0);
+}
+console.log(transfers,'city fleet passenger exchanges passed');

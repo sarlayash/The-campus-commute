@@ -31,3 +31,7 @@ Serve this directory with a static HTTP server on localhost, or deploy it with H
     node tests/simulation.cjs
 
 The checks cover 160 route, stop, direction and demand combinations and verify fleet identity, exclusive bay occupancy, arrivals and departures at all five fleet levels.
+
+### City-wide fleet inspection
+
+During Level 5, all 30 numbered buses share a city map and a simulated clock. Tap a number or select it from the accessible bus-number list to inspect its corridor, travel direction, next stop, ETA, load and passenger exchange. Coloured dots show road positions, with leader lines to keep overlapping number labels selectable. The learner's bus follows the configured journey. The other 29 use staggered inbound and outbound shuttle schedules matched to their terminal bay slots. The map and passenger animation work offline after the first online load.
