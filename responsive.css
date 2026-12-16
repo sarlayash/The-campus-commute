@@ -92,3 +92,11 @@ button:hover { background: #e4f0d1; }
 a { color: #075e63; text-decoration-thickness: 2px; }
 .station, .cityInfo dt, .foot, .intro-caption { color: #36584f; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9b4d00; outline-offset: 3px; }
+
+
+/* Poster-led welcome experience */
+.welcome-poster { max-height: 46vh; object-fit: cover; object-position: top; border-radius: 18px 18px 0 0; }
+.welcome-choice { padding: 18px 24px 24px; }
+.welcome-qr { display: flex; align-items: center; gap: 12px; margin: 12px 0; color: #36584f; font-weight: 700; }
+.welcome-qr img { width: 84px; height: 84px; border: 4px solid #0b292b; border-radius: 10px; }
+@media (max-width: 560px) { .welcome-poster { max-height: 34vh; } .welcome-choice { padding: 14px; } .welcome-qr img { width: 70px; height: 70px; } }
