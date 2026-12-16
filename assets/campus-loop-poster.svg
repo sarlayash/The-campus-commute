@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+  <title id="title">Campus Loop — Jodhpur Dispatch Simulator</title>
+  <desc id="desc">A promotional poster for the JIET Campus Loop learning game.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082b31"/><stop offset="1" stop-color="#0f5552"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d9f38b"/><stop offset="1" stop-color="#9ed45c"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#03181b" flood-opacity=".38"/></filter>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <circle cx="930" cy="110" r="210" fill="#1c7870" opacity=".42"/><circle cx="80" cy="1190" r="260" fill="#07353a" opacity=".8"/>
+  <path d="M-30 1030 C220 910 330 1040 500 930 S820 800 1110 910" fill="none" stroke="#78c9ad" stroke-width="5" opacity=".32"/>
+  <g transform="translate(76 78)"><rect width="56" height="56" rx="14" fill="url(#lime)"/><path d="M17 38V18h22v20M12 25h32" fill="none" stroke="#123d3b" stroke-width="6" stroke-linecap="round"/><text x="74" y="26" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700">Campus Loop</text><text x="74" y="50" fill="#d9f38b" font-family="Arial,sans-serif" font-size="17" font-weight="700">Powered By Kapil</text></g>
+  <text x="76" y="245" fill="#d9f38b" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4">JIET UNIVERSE · MOGRA</text>
+  <text x="76" y="335" fill="#fff" font-family="Arial,sans-serif" font-size="80" font-weight="800" letter-spacing="-3">THE CAMPUS</text><text x="76" y="420" fill="#fff" font-family="Arial,sans-serif" font-size="80" font-weight="800" letter-spacing="-3">COMMUTE.</text>
+  <text x="80" y="474" fill="#bfe5d7" font-family="Arial,sans-serif" font-size="25">A greedy DSA bus-dispatch game built around real student journeys.</text>
+  <g filter="url(#shadow)" transform="translate(76 540)"><rect width="928" height="390" rx="28" fill="#f7fbf6"/><rect x="28" y="28" width="872" height="206" rx="18" fill="#d8e8dd"/><path d="M74 190 C180 116 230 160 330 96 S560 42 820 118" fill="none" stroke="#2b7d72" stroke-width="8"/><path d="M74 190 C180 116 230 160 330 96 S560 42 820 118" fill="none" stroke="#d9f38b" stroke-width="3" stroke-dasharray="11 13"/>
+    <g transform="translate(330 82)"><rect width="230" height="86" rx="18" fill="#e4a93f"/><rect x="20" y="17" width="125" height="30" rx="7" fill="#184c54"/><rect x="155" y="17" width="50" height="30" rx="7" fill="#184c54"/><circle cx="48" cy="88" r="14" fill="#17363a"/><circle cx="180" cy="88" r="14" fill="#17363a"/><text x="20" y="71" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#17363a">JIET GROUP OF INSTITUTIONS</text></g>
+    <text x="48" y="278" font-family="Arial,sans-serif" font-size="26" font-weight="800" fill="#123d3b">PLAY THE JOURNEY. MASTER THE DECISION.</text><text x="48" y="322" font-family="Arial,sans-serif" font-size="20" fill="#355b53">Boarding · deboarding · ETAs · route strategy · live bus movement</text><text x="48" y="356" font-family="Arial,sans-serif" font-size="20" fill="#355b53">5 levels · 30 JIET buses · 15 MCQs · offline PWA</text></g>
+  <g transform="translate(76 1000)"><rect width="450" height="130" rx="22" fill="#d9f38b"/><text x="28" y="45" fill="#123d3b" font-family="Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="2">SCAN TO PLAY</text><text x="28" y="82" fill="#123d3b" font-family="Arial,sans-serif" font-size="27" font-weight="800">Your route. Your call.</text><text x="28" y="108" fill="#31564d" font-family="Arial,sans-serif" font-size="16">Available on mobile and laptop</text></g>
+  <rect x="792" y="992" width="160" height="160" rx="14" fill="#fff"/><image href="Campus-Loop-QR.png" x="802" y="1002" width="140" height="140" preserveAspectRatio="xMidYMid meet"/>
+  <text x="76" y="1230" fill="#d9f38b" font-family="Arial,sans-serif" font-size="19" font-weight="700">LIVE AT</text><text x="76" y="1265" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">sarlayash.github.io/The-campus-commute</text>
+  <text x="76" y="1310" fill="#9fcabf" font-family="Arial,sans-serif" font-size="16">Learn dispatch algorithms through the pain students know best: getting home on time.</text>
+</svg>
+
