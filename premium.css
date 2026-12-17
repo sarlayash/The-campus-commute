@@ -45,6 +45,9 @@ button { border-color: #76988a; transition: transform .16s ease, box-shadow .16s
 button:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(24, 69, 58, .12); }
 .primary { background: linear-gradient(135deg, #d8f47c, #afd34f); border-color: #6d8f20; box-shadow: 0 8px 18px rgba(116, 145, 31, .18); }
 .stats { border-top: 1px solid var(--line); background: #edf5ed; }
+.view-toggle { display: flex; gap: 8px; padding: 8px 12px; background: #eef5ef; border-top: 1px solid var(--line); }
+.view-toggle button { flex: 1; margin: 0; min-height: 42px; }
+.view-toggle button:last-child { background: #e1f0dd; border-color: #6c927d; }
 .stats strong { font-size: 22px; }
 .tools { border-radius: 16px; padding: 16px 18px; margin-bottom: 22px; }
 .tools time { color: #1e5a52; font-size: 14px; }
