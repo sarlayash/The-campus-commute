@@ -3,9 +3,14 @@ const fleetLevels=[
  {name:'Shared stand',count:5,bays:2},
  {name:'Three-bay rotation',count:12,bays:3},
  {name:'Peak dispatch',count:20,bays:4},
- {name:'Campus rush',count:30,bays:5}
+ {name:'Campus rush',count:30,bays:5},
+ {name:'Drop-area sweep',count:30,bays:6,drop:true},
+ {name:'Bus-stop handoff',count:30,bays:6,drop:true},
+ {name:'Capacity conflict',count:30,bays:7,drop:true},
+ {name:'Tie-break corridor',count:30,bays:7,drop:true},
+ {name:'Master dispatch',count:30,bays:8,drop:true}
 ];
-let levelNo=0,navMode='follow',elapsedTrip=0,runEnd=0,runStart=0;
+let levelNo=0,navMode='follow',viewMode='2d',elapsedTrip=0,runEnd=0,runStart=0;
 const chartRows=atlas.rows.map(([y,file])=>{const img=new Image();img.onload=()=>{if(typeof screenPoint!=='undefined')draw()};img.src='assets/'+file;return {y,img}});
 function busId(index){return 'JIET-'+String(101+index)}
 function selectedBus(){return +get('line').value}
@@ -25,6 +30,10 @@ function mapView(){
  c.lineJoin=c.lineCap='round';c.beginPath();for(const path of s.paths)path.forEach((p,i)=>{let [x,y]=xy(p);if(i)c.lineTo(x,y);else c.moveTo(x,y)});for(const [color,width] of [['#fff',8],['#176961',4]]){c.strokeStyle=color;c.lineWidth=width;c.stroke()}
  const names=evening?[campus,...r.stops.slice().reverse()]:[...r.stops,campus];const pins=[s.paths[0][0],...s.paths.map(l=>l.at(-1))];pins.forEach((p,i)=>{let [x,y]=xy(p);if(x<0||x>w||y<0||y>h)return;c.fillStyle='#fff';c.strokeStyle='#244b42';c.lineWidth=2;c.beginPath();c.arc(x,y,6,0,7);c.fill();c.stroke();if(tracking||names[i]===campus){c.font='bold 14px Segoe UI';let tw=c.measureText(names[i]).width,tx=clamp(x+10,3,w-tw-7),ty=clamp(y+18,21,h-6);c.fillStyle='#fffdf5';c.fillRect(tx-2,ty-15,tw+6,19);c.fillStyle='#20443c';c.fillText(names[i],tx,ty)}});const [x,y]=xy(bus);c.fillStyle='#efbc50';c.strokeStyle='#263c39';c.lineWidth=2;c.fillRect(x-10,y-7,21,13);c.strokeRect(x-10,y-7,21,13);c.fillStyle='#234d51';c.fillRect(x-7,y-5,13,4);c.fillStyle='#193e38';c.fillRect(x-39,y-30,78,19);c.font='bold 13px Consolas';c.fillStyle='white';c.fillText(busId(selectedBus()),x-33,y-16);
  c.fillStyle='#193e38';c.fillRect(10,10,104,24);c.fillStyle='white';c.font='bold 13px Consolas';c.fillText(tracking?'FOLLOW BUS':'ROUTE VIEW',18,27);c.fillStyle='#24443d';c.fillText('N ↑',w-36,29)
+ if(viewMode==='3d'){
+  c.save();c.globalAlpha=.92;c.fillStyle='rgba(9,43,50,.88)';c.fillRect(0,h-72,w,72);c.fillStyle='#d8f47c';c.font='700 14px Segoe UI';c.fillText('3D ROAD VIEW · perspective mode',18,h-45);c.fillStyle='#fff';c.font='13px Segoe UI';c.fillText('Depth bands show approach, stop zone and campus bay',18,h-24);
+  c.strokeStyle='rgba(216,244,124,.45)';c.lineWidth=2;for(let i=0;i<5;i++){const y=h-80-i*46;c.beginPath();c.moveTo(0,y);c.lineTo(w,y-18);c.stroke()}c.restore();
+ }
 }
 function terminalSlot(rank,count,bays){const waves=Math.ceil(count/bays),bay=rank%bays;return {waves,start:(Math.floor(rank/bays)+.03+.025*bay)/waves}}
 function fleetState(t,playerAtCampus){
@@ -48,7 +57,8 @@ function campusView(){
 const distanceCache=new WeakMap();
 function updateNavigation(){let message=campus+" · Ready at the campus stand";if(scene){message=scene.type+" · "+scene.place;if(scene.path){if(!distanceCache.has(scene.path)){let metres=0;for(let i=1;i<scene.path.length;i++){const a=scene.path[i-1],b=scene.path[i];metres+=Math.hypot((a[0]-b[0])*.998,(a[1]-b[1])*1.112)}distanceCache.set(scene.path,metres)}const metres=distanceCache.get(scene.path)*Math.max(0,1-progress/span(scene));message=scene.place+" · "+(metres<1000?Math.round(metres/10)*10+" m":(metres/1000).toFixed(1)+" km")+" remaining · ETA "+fmt(scene.end)}}if(get("navInstruction").textContent!==message)get("navInstruction").textContent=message}
 function driveContext(){updateNavigation();if(!sim||!scene)return;elapsedTrip=Math.max(0,Math.min(1,(scene.start+(scene.end-scene.start)*Math.min(1,progress/span(scene))-runStart)/(runEnd-runStart||1)))}
-function levelSelect(n){inspectedBus=null;levelNo=n;get('fleetLevel').selectedIndex=n;get('levelLabel').textContent='Level '+(n+1)+' / 5 · '+level().name;get('levelNext').hidden=true;get('selectedId').textContent=busId(selectedBus());draw()}
+function levelSelect(n){inspectedBus=null;levelNo=n;get('fleetLevel').selectedIndex=n;get('levelLabel').textContent='Level '+(n+1)+' / 10 · '+level().name+(level().drop?' · DROP LOGIC':'');get('levelNext').hidden=true;get('selectedId').textContent=busId(selectedBus());draw()}
 function prepareFleet(){runStart=sim[0].start;runEnd=sim.at(-1).end;elapsedTrip=0;get('fleetLevel').disabled=true;get('levelNext').hidden=true}
-function finishFleet(){elapsedTrip=1;draw();get('fleetLevel').disabled=false;get('levelNext').hidden=levelNo===4}
-function initFleet(){fleetLevels.forEach((l,i)=>get('fleetLevel').add(new Option((i+1)+' · '+l.name+' · '+l.count+' '+(l.count===1?'bus':'buses'),i)));get('fleetLevel').onchange=()=>levelSelect(+get('fleetLevel').value);get('levelNext').onclick=()=>{planner();levelSelect(Math.min(4,levelNo+1))};get('viewSwitch').onclick=()=>{navMode=navMode==='follow'?'route':'follow';get('viewSwitch').textContent=navMode==='follow'?'View entire route':'Follow numbered bus';draw()};levelSelect(0)}
+function finishFleet(){elapsedTrip=1;draw();get('fleetLevel').disabled=false;get('levelNext').hidden=levelNo===9}
+function initFleet(){fleetLevels.forEach((l,i)=>get('fleetLevel').add(new Option((i+1)+' · '+l.name+' · '+l.count+' '+(l.count===1?'bus':'buses'),i)));get('fleetLevel').onchange=()=>levelSelect(+get('fleetLevel').value);get('levelNext').onclick=()=>{planner();levelSelect(Math.min(9,levelNo+1))};get('viewSwitch').onclick=()=>{navMode=navMode==='follow'?'route':'follow';get('viewSwitch').textContent=navMode==='follow'?'View entire route':'Follow numbered bus';draw()};const vm=get('viewMode');if(vm)vm.onclick=()=>{viewMode=viewMode==='2d'?'3d':'2d';vm.textContent=viewMode==='2d'?'3D view':'2D view';draw()};levelSelect(0)}
+
